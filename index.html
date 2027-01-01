@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>미식축구 고등학교 8.22 — 고교 풋볼 클럽 육성 시뮬레이션</title>
+    <title>미식축구 고등학교 8.23 — 고교 풋볼 클럽 육성 시뮬레이션</title>
     
     <style>
       :root{
@@ -955,7 +955,7 @@ body #scr-hub #world #info:not(:empty){top:40px;right:8px;max-width:calc(100% - 
 #info .block89{color:#aa3826;font-weight:700}
 body #info button.up89{width:100%;min-height:38px}
 @media(max-height:510px){body #scr-hub #world #info:not(:empty){max-height:calc(100% - 52px)}}
-</style><style>#field15{flex:none;background:#132c49;color:white;font-size:clamp(11px,2vw,15px);text-align:center;padding:4px}.trip80 #field15,#scr-match #bench,#scr-match #drive{display:none!important}
+</style><style>#pitch.party23 #radar5{display:none!important}#field15{flex:none;background:#132c49;color:white;font-size:clamp(11px,2vw,15px);text-align:center;padding:4px}.trip80 #field15,#scr-match #bench,#scr-match #drive{display:none!important}
 body #scr-match #calls{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;max-height:24dvh;overflow-y:auto;flex:none}
 body #scr-match #calls button{padding:3px!important;min-width:0!important;min-height:44px!important;font-size:14px;line-height:1.12}
 body #scr-match #calls button small{display:block!important;font-size:11px;white-space:normal}
@@ -1008,7 +1008,7 @@ body #scr-match #board .btn{min-height:30px!important}
 
       <!-- ================= TITLE ================= -->
       <section id="scr-title" class="screen active">
-        <div class="titlebox"><div id="ver20">Football 8-22 · 2027.01.01</div>
+        <div class="titlebox"><div id="ver20">Football 8-23 · 2027.01.01</div>
 <canvas id="lobby" class="pix" width="720" height="556"></canvas><div id="brand">고교 풋볼<span> 클럽</span></div>          <div class="title-menu">
             <button class="btn gold" id="btnNewGame">▶ 새 게임</button>
             <button class="btn" id="btnLoadGame">불러오기</button>
@@ -2696,9 +2696,9 @@ function openModal(html, narrow){
       const others=SCHOOLS.map(s=>s.name).filter(n=>n!==M.opp.name);
       for(let i=0;i+1<others.length;i+=2){
         const A=others[i], B=others[i+1];
-        const sa=SCHOOLS.find(s=>s.name===A), sb=SCHOOLS.find(s=>s.name===B);
-        const pa=Math.max(0,Math.round((sa.off-55)/4)+ri(0,4))*7;
-        const pb=Math.max(0,Math.round((sb.off-55)/4)+ri(0,4))*7;
+        const sa=school23(A),sb=school23(B);
+        const pa=Math.max(0,Math.round((sa.off-55-sb.gain*.8)/4)+ri(0,4))*7;
+        const pb=Math.max(0,Math.round((sb.off-55-sa.gain*.8)/4)+ri(0,4))*7;
         const res=pa>pb?"win":pa<pb?"loss":"draw";
         updateStandings(A,B,pa,pb,res);
       }
@@ -2888,9 +2888,9 @@ function sceneBase(){
   box3(a,b,.21,.21,21,0,'#fdf9dd','#c69060','#87543f');
   box3(a,b,.27,.27,4,21,'#95e2fa','#3775b1','#244b86')
  }
- for(let [id,door] of [[-1,[-3,-4]],[-2,[3,-4]],...doors8.map((p,i)=>[i,p])]){
+ for(let [id,door] of [[-1,door23(-1)],[-2,door23(-2)],...doors8.map((p,i)=>[i,p])]){
   if(!door||id>=0&&!G.facilities[id])continue;
-  let [x,y]=world8(door),[tx,ty]=id===-1?[-2,-4.4]:id===-2?[2,-4.4]:plots[id];
+  let [x,y]=world8(door),[tx,ty]=id===-1?center23(-1):id===-2?center23(-2):plots[id];
   let dx=Math.abs(x-tx)>.8?Math.sign(tx-x):0,dy=Math.abs(y-ty)>.8?Math.sign(ty-y):0;
   for(let n of [.23,.36])tile(x+n*dx,y+n*dy,dx?.115:.44,dy?.115:.44,'#fff8cc','#b7844a',.9)
  }
@@ -2912,14 +2912,14 @@ function constrain88(h){
  if(h.n===102||h.seat||h.indoor)return;
  if(h.p&&session6?.team.includes(h.p)){
  const x=h.x/90+h.y/45,y=h.y/45-h.x/90;
- if(Math.abs(x)<4&&Math.abs(y)<3.2||[[-2,-4.4],[2,-4.4],...plots.filter((_,i)=>G.facilities[i]?.done)].some(([a,b])=>Math.max(Math.abs(a-x),Math.abs(b-y))<=.81))return
+ if(Math.abs(x)<4&&Math.abs(y)<3.2||[center23(-1),center23(-2),...plots.filter((_,i)=>G.facilities[i]?.done)].some(([a,b])=>Math.max(Math.abs(a-x),Math.abs(b-y))<=.81))return
  }
  const a=life.get(h.key);
  if(!a||onWalk88(h.x,h.y))return;
  let u=(h.x/90+h.y/45)/unit8,v=(h.y/45-h.x/90)/unit8;
  // Inside the doorway the same continuous path joins the road to the floor.
  if(a.target&&a.inside&&!a.enter88){
-  let room=a.target.k!=null&&G.facilities[a.target.k]?plots[a.target.k]:a.target.name==='학교 본관'?[-2,-4.4]:a.target.name==='라커룸'?[2,-4.4]:null;
+  let room=a.target.k!=null&&G.facilities[a.target.k]?plots[a.target.k]:a.target.name==='학교 본관'?center23(-1):a.target.name==='라커룸'?center23(-2):null;
   if(room&&Math.max(Math.abs(u*unit8-room[0]),Math.abs(v*unit8-room[1]))<=.8){h.door88=true;return}
  }
  if(a.sitting){h.door88=true;return}
@@ -2939,7 +2939,7 @@ function space85(people,z,now){
    if(!drill&&a?.inside){
      let k=a.target.k??(a.target.name==='학교 본관'?-1:-2);
      if(k<0||G.facilities[k]?.done){
-       let [x,y]=iso(...(k<0?[k===-1?-2:2,-4.4]:plots[k]));
+       let [x,y]=iso(...(k<0?center23(k):plots[k]));
        let used=fixed.filter(q=>q.room===k).map(q=>q.slot);
        h.slot=last?.room===k&&!used.includes(last.slot)?last.slot:[0,1,2,3,4,5].find(v=>!used.includes(v))??0;
        h.room=k;h.indoor=true;
@@ -3014,7 +3014,7 @@ function space85(people,z,now){
     }
    }
    if(h.seat)h.depth=h.y+22;
-   if(h.indoor){let [cx,cy]=iso(...(h.room<0?[h.room===-1?-2:2,-4.4]:plots[h.room]));
+   if(h.indoor){let [cx,cy]=iso(...(h.room<0?center23(h.room):plots[h.room]));
     if(Math.abs(h.x-cx)>50||Math.abs(h.y-cy)>32){h.indoor=false;delete h.depth;h.walk=true;h.act=''}
    }
    const actor=life.get(h.key);
@@ -3055,7 +3055,7 @@ function space85(people,z,now){
     }
    }
    if(actor?.inside&&!h.indoor&&!onWalk88(h.x,h.y)){
-    let idx=actor.target.k??(actor.target.name==='학교 본관'?-1:-2),p=idx===-1?[-2,-4.4]:idx===-2?[2,-4.4]:plots[idx];
+    let idx=actor.target.k??(actor.target.name==='학교 본관'?-1:-2),p=idx===-1?center23(-1):idx===-2?center23(-2):plots[idx];
     if(p&&Math.abs(h.x/90+h.y/45-p[0])<=.8&&Math.abs(h.y/45-h.x/90-p[1])<=.8){
      h.door88=true;h.room=idx;h.depth=iso(...p)[1]+32
     }
@@ -3171,6 +3171,21 @@ function gardens12(i){
  return gardens21.includes(i)&&pads84(...garden21(i)).every(([x,y])=>open84(x,y)&&G.green15?.[[x,y]]==null)
 }
 function door21(i){return [...network8.values()].find(p=>near8(p,garden21(i))===2)}
+const fixed23=[-1,-2,-4];
+function siteCell23(i){return G.sites23?.[i]||[i===-1?-2.5:i===-2?2.5:-.5,-5.5]}
+function center23(i){return world8(siteCell23(i))}
+function door23(i){
+ const pq=siteCell23(i),preferred=i===-1?[-3,-4]:[3,-4];
+ return [...network8.values()].filter(p=>near8(p,pq)===2).sort((a,b)=>near8(a,preferred)-near8(b,preferred))[0]||preferred
+}
+function fixedName23(i){return i===-4?'관중석':site89(i).name}
+function moveBase23(i){
+ if(!fixed23.includes(i))return;
+ let pos=[...edges8.values()].map(([x,y])=>[x+.5,y+.5]).filter(p=>valid84(...p)).sort((a,b)=>near8(a,siteCell23(i))-near8(b,siteCell23(i)));
+ if(!pos.length)return toast('통학로 옆에 빈 2×2칸이 필요해요.');
+ plan84={base:true,i,k:0,pos,loc:pos[0],moving:true,fee:0};editRoad(-2);$('#paver').hidden=true;$('#scr-hub').classList.add('construct84');
+ let [x,y]=iso(...world8(pos[0]));ox=-x*scale;oy=-y*scale;preview84()
+}
 function movePark21(i){
  if(!gardens12(i))return;
  let pos=[...edges8.values()].map(([x,y])=>[x+.5,y+.5]).filter(p=>valid84(...p)).sort((a,b)=>near8(a,garden21(i))-near8(b,garden21(i)));
@@ -3179,7 +3194,7 @@ function movePark21(i){
  let [x,y]=iso(...world8(pos[0]));ox=-x*scale;oy=-y*scale;preview84()
 }
 function extra12(i){
- if(i===-4)return side('관중석','<p>미식축구 경기장과 함께 확장됩니다.</p><div class="effect89">레벨 '+G.stadium+' / 3 · 관중 수입 +'+25*G.stadium+'%</div>'+button('경기장 관리','lot(-3)','green')+button('경기 일정','openMatchMenu()'));
+ if(i===-4)return side('관중석','<p>미식축구 경기장과 함께 확장됩니다.</p><div class="effect89">레벨 '+G.stadium+' / 3 · 관중 수입 +'+25*G.stadium+'%</div>'+button('이동','moveBase23(-4)','green')+button('경기장 관리','lot(-3)','green')+button('경기 일정','openMatchMenu()'));
  let j=-10-i;
  if(j===-1)return side('정문','<p>학교와 외곽 도로를 잇는 통학로입니다.</p>'+button('통학로 관리','paving()'));
  return side(j===5?'분수 정원':'벚꽃 쉼터','<p>'+(j===5?'학생들이 분수 앞에서 사진을 찍고 간식을 먹는 곳이에요.':'학생들이 꽃을 구경하고 친구와 쉬는 곳이에요.')+'</p><div class="effect89">휴식 공간 · '+(door21(j)?'통학로 연결됨':'통학로 필요')+'</div>'+button('이동','movePark21('+j+')','green')+button('통학로 관리','paving()'))
@@ -3187,14 +3202,14 @@ function extra12(i){
 function facility88(x,y){
  const hit=(id,a,b,w,h,dy)=>{let [cx,cy]=iso(a,b),im=atlas[id];h=h||w*im.height/im.width;
  return inside8({im,w,height:h,left:cx-w/2,top:cy+dy-h},x,y)};
- if(hit(14,-.4,-4.4,97,65,20))return -4;
+ if(hit(14,...center23(-4),97,65,20))return -4;
  for(let j of [1,5,8])if(gardens12(j)&&hit(j===5?194:193,...world8(garden21(j)),116,0,28))return -10-j;
  let [gx,gy]=world8(gate88);if(Math.abs(x/90+y/45-gx)<.68&&Math.abs(y/45-x/90-gy-.53)<.56)return -9;
  let u=x/90+y/45,v=y/45-x/90;
  for(let e of [...structures8].reverse()){
   let i=e.i;if(i==null)continue;
   let f=G.facilities[i];if(i>=0&&!f)continue;
-  let [a,b]=i===-1?[-2,-4.4]:i===-2?[2,-4.4]:plots[i];
+  let [a,b]=i===-1?center23(-1):i===-2?center23(-2):plots[i];
   if(Math.max(Math.abs(u-a),Math.abs(v-b))<.8)return i;
   let im=atlas[i===-1?0:i===-2?facilityArt.locker:f.done?facilityArt[f.id]:158],w=roomWidth85(i);
   if(im&&inside8({im,w,height:w*im.height/im.width,left:e.x-w/2,top:e.y+(f&&!f.done?26:w*.24)-w*im.height/im.width},x,y))return i
@@ -3526,7 +3541,7 @@ function problem87(u,v){
  let cells=pads84(u,v),l=land87();
  if(cells.some(([x,y])=>!Number.isInteger(x)||!Number.isInteger(y)||x<l.lo||x>l.hi||y<l.bot||y>l.top))return '캠퍼스 경계 밖이에요';
  if(gardens21.some(i=>gardens12(i)&&pads84(...garden21(i)).some(p=>cells.some(q=>near8(p,q)===0))))return '정원과 겹쳐요 · 정원을 먼저 옮겨 주세요';
- const occupied=[[-2,-4.4,'학교 본관'],[2,-4.4,'라커룸'],[-.4,-4.4,'관중석'],...plots.flatMap(([a,b],i)=>G.facilities[i]?[[a,b,facility(G.facilities[i].id).name]]:[])];
+ const occupied=[...fixed23.map(i=>[...center23(i),fixedName23(i)]),...plots.flatMap(([a,b],i)=>G.facilities[i]?[[a,b,facility(G.facilities[i].id).name]]:[])];
  let conflicts=occupied.filter(([a,b])=>cells.some(([x,y])=>Math.abs(a-x*.8)<.79&&Math.abs(b-y*.8)<.79)).map(p=>p[2]);
  if(cells.some(([x,y])=>Math.abs(x)<5&&Math.abs(y)<4))conflicts.push('운동장');
  if(cells.some(([x,y])=>network8.has([x,y].join())))conflicts.push('통학로');
@@ -3562,7 +3577,7 @@ function select84(k){
 }
 function preview84(){
  if(plan84.moving){let {loc,k}=plan84,error=problem87(...loc);
- $('#build84').innerHTML='<div>'+(plan84.park?parkName21(plan84.park):FACILITIES[k].name)+' 이동 · '+(error||'비용 없음')+'</div><div>'+button('취소','editRoad(-1)')+button('이곳으로 이동','commit84()','gold',!!error)+'</div>';stage();return}
+ $('#build84').innerHTML='<div>'+(plan84.base?fixedName23(plan84.i):plan84.park?parkName21(plan84.park):FACILITIES[k].name)+' 이동 · '+(error||'비용 없음')+'</div><div>'+button('취소','editRoad(-1)')+button('이곳으로 이동','commit84()','gold',!!error)+'</div>';stage();return}
  let {loc,k,fee}=plan84,d=FACILITIES[k],ok=valid84(...loc),need=[G.money<fee?'자금':null,G.wood<d.wood?'목재':null,G.iron<d.iron?'철':null].filter(Boolean);
  $('#build84').innerHTML='<div>'+icon(facilityArt[d.id])+'<span>'+d.name+' · '+fmt(fee)+'원 · '+d.days+'주<small>'+(!ok?problem87(...loc):need.length?need.join('·')+' 부족 · 목재 '+G.wood+'/'+d.wood+' 철 '+G.iron+'/'+d.iron:'목재 '+G.wood+'/'+d.wood+' · 철 '+G.iron+'/'+d.iron+' (보유/필요)')+'</small></span></div><div>'+button('‹ 건물 목록','editRoad(-1);openFacility()')+button('취소','editRoad(-1)')+button(fmt(fee)+'원 건설','commit84()','gold',!ok||!!need.length)+'</div>';
  stage()
@@ -3576,6 +3591,13 @@ function point84(x,y){
 function commit84(){
  if(!plan84)return;
  let {i,k,loc,fee}=plan84,d=FACILITIES[k];mapSize();
+ if(plan84.base){
+ if(!valid84(...loc))return preview84();
+ for(const a of life.values())if(a.target?.name===fixedName23(i)||a.exiting88?.room===i){
+ Object.assign(a,{target:null,inside:false,exiting88:null,path:null,progress:0,event:null,wait:campusTime+1,until:0,state:'이동 준비'})
+ }
+ G.sites23??={};G.sites23[i]=loc.slice();editRoad(-1);syncMap15();return i===-4?extra12(i):lot(i)
+ }
  if(plan84.park){
  if(!valid84(...loc)||!gardens12(i))return preview84();
  for(let a of life.values())if(a.target?.park===i){a.path=null;a.progress=0;a.target=null;a.event=null;a.wait=campusTime+1}
@@ -3599,13 +3621,13 @@ function ghost84(){
  let cells=new Set(pos.flatMap(p=>pads84(...p).map(q=>q.join())));
  
  for(let p of pads84(...loc))tile(...world8(p),.79,.79,ok?'#97ff83':'#ff9393',col,2);
- C.save();C.globalAlpha=ok?.52:.34;if(plan84.park)stamp(plan84.i===5?194:193,x,y+28,116);else stamp(facilityArt[d.id],x,y+32,130);C.restore();
+ C.save();C.globalAlpha=ok?.52:.34;if(plan84.base){if(plan84.i===-4)stamp(14,x,y+20,97,65);else stamp(plan84.i===-1?0:facilityArt.locker,x,y+33,137)}else if(plan84.park)stamp(plan84.i===5?194:193,x,y+28,116);else stamp(facilityArt[d.id],x,y+32,130);C.restore();
  tile(u,v,1.62,1.62,'#ffffff05',col,2)
 }
 
 function manage84(){
  if(edition<3)return modal('학교 시설',row('학교 본관 · 경기장','벤치 · 라커룸 · 관중석')+stadiumSectionHTML());
- $('#info').innerHTML='';modal('시설 · 캠퍼스 확장','<p>보유 '+fmt(G.money)+'원 · 목재 '+G.wood+' · 철 '+G.iron+'</p>'+estate()+plots.map((_,i)=>{
+ $('#info').innerHTML='';modal('시설 · 캠퍼스 확장','<p>보유 '+fmt(G.money)+'원 · 목재 '+G.wood+' · 철 '+G.iron+'</p>'+estate()+fixed23.map(i=>row(fixedName23(i),'기본 시설 · 이동 무료',button('이동','moveBase23('+i+')','green'))).join('')+plots.map((_,i)=>{
  let f=G.facilities[i],own=G.land.includes(i);if(!f)return '';
  return row((i+1)+'번 · '+(f?facility(f.id).name:own?'빈 부지':'확장 가능'),f?f.done?'레벨 '+(f.level||1):'완공까지 '+f.weeksLeft+'주':own?'건물 선택':fmt(landCost())+'원',button(f?'시설 보기':'건물 선택','closeModal();focusLot('+i+');lot('+i+')','green'))
  }).join('')+stadiumSectionHTML()+comboSectionHTML())
@@ -3647,7 +3669,7 @@ function lot(i){
   if(f)html+=button(G.used[i]?'이용 완료':'이용하기','useLot('+i+')','green',G.used[i])+button('철거','removeLot('+i+')','ghost');
   else html+=i===-1?button('클럽 정보','club()'):i===-2?button('선수 명단','lineup()'):button('단체 훈련','openTraining()')+button('경기 준비','openMatchMenu()')
  }
- if(f){html+=button('이동','move15('+i+')');if(building)html+=button('철거','removeLot('+i+')')}
+ if(i===-1||i===-2)html+=button('이동','moveBase23('+i+')','green');if(f){html+=button('이동','move15('+i+')');if(building)html+=button('철거','removeLot('+i+')')}
  side(a.name,html);$('#info').dataset.room85=String(i);$('#info').scrollTop=0;stage()
 }
 function improve89(i,expected){
@@ -3708,7 +3730,7 @@ function mapSize(){
  }
  for(let i=0;i<lots.length;i++){if(i>=12)for(let xy of pads84(...lots[i]))node(...xy,false);if(G.facilities[i]&&G.placed84?.[i])lots[i]=G.placed84[i]}
  plots.splice(0,plots.length,...lots.map(world8));
- for(let [a,b] of lots.filter((_,i)=>G.facilities[i]).concat([[-2.5,-5.5],[2.5,-5.5],[-.5,-5.5]]))for(let x of [a-.5,a+.5])for(let y of [b-.5,b+.5]){
+ for(let [a,b] of lots.filter((_,i)=>G.facilities[i]).concat(fixed23.map(siteCell23)))for(let x of [a-.5,a+.5])for(let y of [b-.5,b+.5]){
  network8.delete(x+','+y);edges8.delete(x+','+y)
  }
  doors8=lots.map(p=>[...network8.values()].sort((a,b)=>near8(p,a)-near8(p,b))[0]);
@@ -3735,8 +3757,8 @@ function mapSize(){
  let root=network8.get('0,4'),seen=new Set();
  function flood(p){let queue=[p];for(let q of queue){if(seen.has(String(q)))continue;seen.add(String(q));for(let n of around(q))if(network8.has(String(n)))queue.push(n)}}
  flood(root);
- for(let [i,lot] of lots.entries()){
-  if(!G.facilities[i]||[...network8.values()].some(p=>near8(p,lot)===2))continue;
+ for(let [i,lot] of [...lots.entries(),...fixed23.map(i=>[i,siteCell23(i)])]){
+  if(i>=0&&!G.facilities[i]||[...network8.values()].some(p=>near8(p,lot)===2))continue;
   const candidates=pads84(...lot).flatMap(around).filter(p=>edges8.has(String(p)));
   const paths=new Map(candidates.map(p=>[String(p),null]));
   for(const p of candidates){
@@ -3928,7 +3950,7 @@ function advance80(a,now){
  if(a.exiting88||now<a.wait)return;
  if(a.sitting){if(session6&&G.morale<100&&G.cheerWeek80!==G.count){G.cheerWeek80=G.count;G.morale=Math.min(100,G.morale+1);a.say='응원 성공! 사기 +1';a.until=now+24;renderTopbar()}a.sitting=false;a.exiting88={to:iso(...world8(a.cell)),bench:true};a.state='벤치에서 일어나는 중';a.wait=now+6;return}
  if(!a.path){
- const stops=[{name:'학교 본관',at:[-3,-4]},{name:'라커룸',at:[3,-4]},...doors8.flatMap((at,k)=>at&&G.facilities[k]?.done?[{at,k,name:facility(G.facilities[k].id).name}]:[])];
+ const stops=[{name:'학교 본관',at:door23(-1)},{name:'라커룸',at:door23(-2)},...doors8.flatMap((at,k)=>at&&G.facilities[k]?.done?[{at,k,name:facility(G.facilities[k].id).name}]:[])];
  let uncrowded=stops.filter(q=>[...life.values()].filter(v=>v!==a&&(v.inside||v.path)&&v.target?.name===q.name).length<2);
  if(!uncrowded.length){
  let clear=[...network8.values()].filter(p=>near8(p,a.cell)>=3&&near8(p,a.cell)<=9&&![...life.values()].some(h=>String(h.cell)===String(p)||String(h.target?.at)===String(p)));
@@ -4041,9 +4063,9 @@ function assembly80(s){
 }
 function props8(){
  let arr=[],add=(u,v,draw,i=null)=>{let [x,y]=iso(u,v);arr.push({x,y,draw,i,depth:y+(i==null?(v===2.66?-60:0):13),lamp:i==null&&Math.abs(u)>3})};
- add(-2,-4.4,()=>building(-2,-4.4,'학교 본관'),-1);add(2,-4.4,()=>building(2,-4.4,'라커룸','locker'),-2);
+ add(...center23(-1),()=>building(...center23(-1),'학교 본관'),-1);add(...center23(-2),()=>building(...center23(-2),'라커룸','locker'),-2);
  for(let u of [-1.6,1.6])add(u,2.66,()=>{for(let t of [-.78,.78])box3(u+t,2.66,.1,.19,8,0,"#675040","#714630","#4d3626");box3(u,2.66,2.25,.32,4,7,"#ffc366","#be7745","#824128")});
- add(-.4,-4.4,()=>stamp(14,...iso(-.4,-4.4).map((x,i)=>x+(i?20:0)),97,65));
+ add(...center23(-4),()=>stamp(14,...iso(...center23(-4)).map((x,i)=>x+(i?20:0)),97,65));
  for(let a of [-3.48,3.48])for(let b of [-2.25,2.25])add(a,b,()=>stamp(76,...iso(a,b),26,65));
  for(let j of gardens21)if(gardens12(j)){
  let [u,v]=world8(garden21(j));add(u,v,()=>stamp(j===5?194:193,...iso(u,v).map((n,k)=>n+(k?28:0)),116))
@@ -4072,15 +4094,24 @@ const calls=['균형','러닝','짧은 패스','긴 패스','킥'];
 function strategy(){return '<p>작전표 · 우선할 공격을 정하면 경기 중에는 자동으로 판단합니다.</p>'+calls.map((s,i)=>button(s,'G.scheme='+i+';saveGame(true);openMatchMenu()',i===G.scheme?'gold':'ghost')).join(' ')}
 function openMatchMenu(){
  let f=due()||G.booking,next=nextFixture(),q=next||makeFixtures(G.year+1)[0],week=o=>((o.month+9)%12)*4+o.week,left=Math.max(0,week(q)-week(G)+(next?0:48));
- modal('경기 · 리그 센터','<div class="fixture80"><strong>다음 공식 경기　'+(left?left+'주 후':'이번 주')+'</strong><br>'+q.month+'월 '+q.week+'주　'+q.label+' vs '+esc(q.opp)+'</div>'+
+ modal('경기 · 리그 센터','<div class="fixture80"><strong>다음 공식 경기　'+(left?left+'주 후':'이번 주')+'</strong><br>'+q.month+'월 '+q.week+'주　'+q.label+' vs '+esc(q.opp)+'<br><small>'+scouting23(q.opp,next?G.year:G.year+1)+'</small></div>'+
  button('리그 순위','openLeague(0)')+button('리그 · 대회 일정','openLeague(1)','gold')+button('경기 기록','openLeague(2)')+button('선발 명단','lineup()')+
  ['league','regional','national'].map((k,i)=>{let x=G.fixtures.find(o=>o.type===k&&!o.done&&!o.skipped);return row(['정규 리그','지역 대회','전국 대회'][i],x?x.month+'월 '+x.week+'주 · '+x.label+' / '+x.opp:'시즌 종료',x?.needWin?'진출 조건부':'')}).join('')+
- (f?row(f.label,f.opp,button('경기일로 이동','closeModal();dayTo(Math.max(G.day,G.booking?.at||7))','gold')):G.played?'이번 주 경기 완료':button('친선경기 신청','book(0)')+button('초청 대회 신청','book(1)'))+strategy())
+ (f?row(f.label,f.opp+' · '+scouting23(f.opp),button('경기일로 이동','closeModal();dayTo(Math.max(G.day,G.booking?.at||7))','gold')):G.played?'이번 주 경기 완료':button('친선경기 신청','book(0)')+button('초청 대회 신청','book(1)'))+strategy())
 }
-function book(n){if(due()||G.booking||G.played)return;G.booking={opp:pick(SCHOOLS.filter(s=>!n||s.off>=66)).name,label:n?'초청 대회':'친선경기',type:n?'cup':'practice',announce:Math.min(7,G.day+2),at:Math.min(7,G.day+3)};renderTopbar();modal('경기 준비','<div class="fixture80"><strong>'+G.booking.label+' · '+days[G.booking.at-1]+'요일</strong><br>'+esc(G.schoolName)+' vs '+esc(G.booking.opp)+'</div>'+button('선발 명단','lineup()')+button('경기일로 이동','closeModal();dayTo(Math.max(G.day,G.booking.at))','gold')+strategy())}
+function book(n){if(due()||G.booking||G.played)return;G.booking={opp:pick(SCHOOLS.filter(s=>!n||s.off>=66)).name,label:n?'초청 대회':'친선경기',type:n?'cup':'practice',announce:Math.min(7,G.day+2),at:Math.min(7,G.day+3)};renderTopbar();modal('경기 준비','<div class="fixture80"><strong>'+G.booking.label+' · '+days[G.booking.at-1]+'요일</strong><br>'+esc(G.schoolName)+' vs '+esc(G.booking.opp)+'<br><small>'+scouting23(G.booking.opp)+'</small></div>'+button('선발 명단','lineup()')+button('경기일로 이동','closeModal();dayTo(Math.max(G.day,G.booking.at))','gold')+strategy())}
+function school23(name,year=G.year){
+ const base=SCHOOLS.find(s=>s.name===name)||{name,off:71,def:69};
+ const n=Math.max(0,year-1),gain=Math.min(22,n+Math.floor(Math.min(n,12)/2));
+ return {...base,off:base.off+gain,def:base.def+gain,gain}
+}
+function scouting23(name,year=G.year){
+ const t=school23(name,year);
+ return '공격 '+t.off+' · 수비 '+t.def+(t.gain?'　성장 +'+t.gain:'')
+}
 function playDue(){
  if(M)return;let f=due()||G.booking;if(!f)return;
- ensureFirst();let opp=SCHOOLS.find(o=>o.name===f.opp)||{name:f.opp,off:71,def:69};
+ ensureFirst();let opp=school23(f.opp);
  G.rival15??=G.fixtures.find(x=>x.opp)?.opp||opp.name;
  if(G.rival15===opp.name)story15('라이벌전',opp.name+'전 응원단이 도착했어요!',6,3);
  G.pendingMatch={opp,label:(opp.name===G.rival15?'라이벌전 · ':'')+f.label,type:f.type,index:G.fixtures.indexOf(f),ids:G.first.slice(),seq:[],idx:0,scoreUs:0,scoreOpp:0,gameTd:{},gameYards:{},ints:{us:0,opp:0},phase:'bus',drive:0,log:[],clock:0};
@@ -4211,7 +4242,7 @@ function kick15(a,punt=false){
  let prob=punt?.93+(skill-60)*.004-wind-block:base+(skill-70)*clamp((yards-15)*.000125,.00055,.004)-wind-block;
  return {range:Math.round(25+skill*.24),prob:clamp(prob,.012,.996)}
 }
-function hud15(a,wait,names){
+function hud15(a,wait,names){$('#pitch').classList.remove('party23');
  let us=a.us,fg=kick15(a),pt=kick15(a,true),pc=x=>(x.prob>=.98?(x.prob*100).toFixed(1):Math.round(x.prob*100))+'%',f=['샷건','아이 포메이션','스프레드','트립스'][a.form||0];
  let hints=us?['','지상 전진','빠른 연결','큰 전진',a.bonus?'20 야드 · '+pc(fg):(117-a.x)+' 야드 · '+(a.x<52?'거리 밖':pc(fg)),miracle(a)?'마지막 승부':'러닝 페이크',pt.range+' 야드 · 정상 '+pc(pt),'직접 돌파','블리츠 대응','지연 러닝','펀트 위장','가드 뒤 돌파','WR 외곽 러닝','TE 중앙 깊게','교차 패스','이동 패스','QB / RB 선택','장거리 횡단']:['','러닝 대비','단거리','장거리','킥 저지','QB 압박','QB 러닝 견제','측면 커버','깊은 패스','밀착 수비','압박 + 지역','중앙 봉쇄','외곽 러닝 견제','에이스 밀착','늦은 QB 압박','펌블 유도','짧은 패스 차단','롱패스 대비'];
  let tabs=!a.bonus||!us,more=!!a.more18,slots=us?(more?[11,12,13,14,15,16,17,10]:[1,2,3,4,5,6,7,8,9]):(more?[6,7,8,9,10,11,15,16,17]:[1,2,3,4,5,12,13,14]);
@@ -4285,10 +4316,13 @@ function flag15(t,u){
  C.restore()
 }
 function celebrate21(a){
- const time=M.anim-reveal20(a);if(time<0||a.pts!==6)return;
+ const time=M.party23??0;if(M.phase!=='party23'||a.pts!==6)return;
+ C=$('#play').getContext('2d');C.setTransform(1,0,0,1,0,0);stadium(M);
+ $('#field15').textContent='★　터치다운　·　'+(a.us||a.return19?G.schoolName:M.opp.name)+' +6　★';$('#pitch').classList.add('party23');
+ $('#banner').textContent='';
  const home=a.us||a.return19,clr=home?G.teamColor:G.teamColor==='red'?'blue':'red';
  const score=[M.scoreUs+(home?6:0),M.scoreOpp+(home?0:6)];
- let players=[a.return19?a.star19.id:a.id,...M.ids].filter((n,i,r)=>r.indexOf(n)===i).map(field21);
+ let players=[a.return19?a.star19.id:a.id,...M.ids].filter((n,i,r)=>r.indexOf(n)===i).map(field21).filter(Boolean);
  C.save();$('#play').style.transform='';
  C.fillStyle='#07193988';C.fillRect(0,0,860,474);
  for(let i=0;i<72;i++){
@@ -4301,10 +4335,10 @@ function celebrate21(a){
  C.font='900 30px monospace';C.fillStyle='#fff';C.fillText(score.join(' : '),x,208);
  C.font='bold 17px sans-serif';C.fillStyle='#a5ebff';C.fillText((home?G.schoolName:M.opp.name)+'  +6',x,229,320);
  for(let j of [1,2,0]){
- let p=players[j],xx=430+[0,-89,89][j],y=360+(j?0:13),h=29*Math.max(0,Math.sin(time*.35-j*1.8));
+ let p=players[j],xx=430+[0,-89,89][j],y=392+(j?0:13),h=29*Math.max(0,Math.sin(time*.39-j*1.8));
  E(xx,y,29,6,'#06242477');
  let im=cel16(12+(home?p.hair15??j:j)%12,[44,45,46,47,48,49][Math.floor(time/2+j)%6],clr||'blue',home?p.skin||0:1,home?p.no:j+21,!home,1);
- C.drawImage(im,xx-51,y-h-99,102,102)
+ C.drawImage(im,xx-63,y-h-117,126,126)
  }
  for(let j=0;j<90;j++){
  let xx=183+(j*127)%500+Math.sin(time*.21+j)*19,y=(time*7+j*37)%465;
@@ -4554,11 +4588,20 @@ function begin80(){
  $('#scr-match').classList.remove('trip80');refresh80();saveGame(true);clearInterval(timer);
  timer=setInterval(()=>{
  if(!M||M.still||blocked86()||!$('#scr-match').classList.contains('active'))return;
+ if(M.phase==='party23'){
+ tick++;M.party23++;celebrate21(M.seq[M.idx]);
+ if(M.party23>=M.partyLength23){delete M.party23;delete M.partyLength23;M.revealed15=false;finish80()}
+ return
+ }
  tick+=pace21();
  motion86.elapsed+=pace21();
  if(M.phase==='choose'){if(motion86.elapsed<motion86.length){paintPlay(0);$('#bench').textContent='대형 정렬 중 · '+(M.seq[M.idx].us?'공격진':'수비진');return}
  M.wait-=pace21();if(M.wait>0){let b=$('#bench').textContent;paintPlay(0);$('#bench').textContent=b}if(M.wait<=0)resolve80();else $('#count80').textContent=Math.ceil(M.wait*.055/pace21())+'초';return}
- M.clock+=pace21();M.anim+=pace21();paintPlay(Math.min(1,M.anim/(M.seq[M.idx].duration19||48)));if(M.anim>=reveal20(M.seq[M.idx])&&!M.revealed15){M.revealed15=true;result15(M.seq[M.idx])}celebrate21(M.seq[M.idx]);if(M.anim>=reveal20(M.seq[M.idx])+(M.seq[M.idx].pts===6?48:25)){M.revealed15=false;finish80()}
+ M.clock+=pace21();M.anim+=pace21();paintPlay(Math.min(1,M.anim/(M.seq[M.idx].duration19||48)));if(M.anim>=reveal20(M.seq[M.idx])&&!M.revealed15){M.revealed15=true;result15(M.seq[M.idx])
+ if(M.seq[M.idx].pts===6){
+ M.phase='party23';M.party23=0;M.partyLength23=pace21()===1?56:42;celebrate21(M.seq[M.idx]);return
+ }
+ }if(M.anim>=reveal20(M.seq[M.idx])+25){M.revealed15=false;finish80()}
  },55)
 }
 function lastCall88(a){
@@ -4954,7 +4997,7 @@ function refresh80(){
  $('#banner').textContent='';
  $('#board').innerHTML='<div class="live"><span>'+kitBadge7(false)+esc(G.schoolName)+'</span><b>'+M.scoreUs+' : '+M.scoreOpp+'</b><span>'+esc(M.opp.name)+kitBadge7(true)+'</span></div>'+a.quarter+'Q '+Math.floor(M.seconds/60)+':'+String(M.seconds%60).padStart(2,'0')+' · '+(M.bonus?'PAT · 3 야드':a.down+' & '+(a.line-a.x)+' 야드')+'　'+button(pace21()+'배속','cycle21()')+button('교체','sideline21()')+button(M.still?'계속':'정지','pause5(this)')+button('기록','logs80()')+button('소리','settings15()');
  hud15(a,wait,names);
- paintPlay(wait?0:Math.min(1,M.anim/(a.duration19||48)));if(!wait&&M.anim>=reveal20(a)){result15(a,false);celebrate21(a)}
+ if(M.phase==="party23"){result15(a,false);celebrate21(a);return}paintPlay(wait?0:Math.min(1,M.anim/(a.duration19||48)));if(!wait&&M.anim>=reveal20(a)){result15(a,false);celebrate21(a)}
 }
 function badge89(ctx,job,x,y,s=1){
  const coach=job==='코치';
